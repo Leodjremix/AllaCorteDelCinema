@@ -1,0 +1,392 @@
+/* -----------------------------------------------------------------
+   GLOBAL STYLES (Cinematic Theme)
+----------------------------------------------------------------- */
+:root {
+    --color-bg-dark: #0a0a0a;
+    --color-text-main: #f0f0f0;
+    --color-accent: #e50914; /* Cinematic red accent */
+    --color-gold: #d4af37;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-gold);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Typography Utilities */
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Layout Utilities */
+.panel {
+    min-height: 100vh; /* Full viewport height sections */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 4rem 0;
+}
+
+/* -----------------------------------------------------------------
+   HERO SECTION (Titoli di testa)
+----------------------------------------------------------------- */
+#hero {
+    /* Placeholder background image, can be changed later */
+    background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,1) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 1rem;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    margin-bottom: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0; /* Managed by GSAP */
+    transform: translateY(50px);
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: #ccc;
+    opacity: 0; /* Managed by GSAP */
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: -15vh;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.scroll-indicator span {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.arrow-down {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(45deg);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); }
+    40% { transform: translateY(-10px) rotate(45deg); }
+    60% { transform: translateY(-5px) rotate(45deg); }
+}
+
+/* -----------------------------------------------------------------
+   ABOUT SECTION
+----------------------------------------------------------------- */
+#about {
+    background-color: var(--color-bg-dark);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.fade-text {
+    margin-bottom: 2rem;
+    opacity: 0; /* Initial state for GSAP */
+    transform: translateY(30px);
+}
+
+/* -----------------------------------------------------------------
+   CORE SECTION (Il Cinema nelle realtà più piccole)
+----------------------------------------------------------------- */
+#core {
+    /* This section might be pinned by GSAP */
+    overflow: hidden;
+}
+
+.core-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Another cinematic image */
+    background: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    opacity: 0.2;
+    z-index: 0;
+    transform: scale(1.1); /* For slow zoom effect */
+}
+
+.core-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.core-text-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 100vh; /* High gap to force scrolling between text blocks */
+    padding: 50vh 0; /* Padding to ensure center alignment during scroll */
+    text-align: center;
+}
+
+.core-text {
+    font-size: 2.5rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    max-width: 800px;
+    background: rgba(0,0,0,0.7);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* -----------------------------------------------------------------
+   TIMELINE SECTION (Le Edizioni)
+----------------------------------------------------------------- */
+#timeline {
+    background-color: #111;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: rgba(255,255,255,0.2);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 2rem 3rem;
+    opacity: 0; /* GSAP */
+    transform: translateY(50px);
+}
+
+/* Alternate sides */
+.timeline-item:nth-child(even) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-gold);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 10px var(--color-gold);
+}
+
+.timeline-item:nth-child(even) .timeline-dot {
+    right: -10px;
+}
+
+.timeline-item:nth-child(odd) .timeline-dot {
+    left: -10px;
+}
+
+.timeline-content {
+    background: #1a1a1a;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--color-accent);
+}
+
+.timeline-content h3 {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+}
+
+/* -----------------------------------------------------------------
+   FOOTER (Titoli di coda)
+----------------------------------------------------------------- */
+#footer {
+    min-height: auto;
+    background-color: #000;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid #222;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-credits {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-credits h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-gold);
+    text-transform: uppercase;
+}
+
+.footer-credits p {
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.footer-links {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-links h3 {
+    margin-bottom: 1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #aaa;
+}
+
+.footer-links a:hover {
+    color: var(--color-text-main);
+}
+
+/* -----------------------------------------------------------------
+   MEDIA QUERIES (Responsive)
+----------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .about-content {
+        font-size: 1.2rem;
+    }
+
+    .core-text {
+        font-size: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    /* Adjust timeline for mobile (single column) */
+    .timeline-line {
+        left: 20px;
+        transform: none;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 0;
+    }
+
+    .timeline-item:nth-child(even),
+    .timeline-item:nth-child(odd) {
+        left: 0;
+        text-align: left;
+    }
+
+    .timeline-dot,
+    .timeline-item:nth-child(even) .timeline-dot,
+    .timeline-item:nth-child(odd) .timeline-dot {
+        left: 10px;
+        right: auto;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
