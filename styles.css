@@ -70,18 +70,45 @@ a:hover {
    HERO SECTION (Titoli di testa)
 ----------------------------------------------------------------- */
 #hero {
-    /* Placeholder background image, can be changed later */
-    background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
     text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    overflow: hidden;
 }
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: 0;
+    object-fit: cover;
+}
+
+.hero-video-fallback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+/* Hide fallback if video is playing. This is a simple trick,
+   but works well enough. The video sits on top of the fallback. */
 
 .hero-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,1) 100%);
+    background: linear-gradient(to bottom, rgba(10,10,10,0.6) 0%, rgba(10,10,10,1) 100%);
     z-index: 1;
 }
 
@@ -164,6 +191,49 @@ a:hover {
 }
 
 /* -----------------------------------------------------------------
+   DIETRO LE QUINTE SECTION
+----------------------------------------------------------------- */
+#dietro-le-quinte {
+    background-color: #111;
+}
+
+.dietro-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+.dietro-text {
+    flex: 1;
+}
+
+.fade-text-left {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+.dietro-image {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    position: relative;
+    height: 600px; /* Fixed height for parallax effect */
+}
+
+.parallax-img {
+    width: 100%;
+    height: 130%; /* Taller than container for parallax */
+    object-fit: cover;
+    object-position: center;
+    /* Transformation managed by GSAP */
+}
+
+/* -----------------------------------------------------------------
    CORE SECTION (Il Cinema nelle realtà più piccole)
 ----------------------------------------------------------------- */
 #core {
@@ -174,8 +244,6 @@ a:hover {
 .core-bg {
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
-    /* Another cinematic image */
-    background: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
     opacity: 0.2;
     z-index: 0;
     transform: scale(1.1); /* For slow zoom effect */
@@ -210,78 +278,105 @@ a:hover {
 }
 
 /* -----------------------------------------------------------------
-   TIMELINE SECTION (Le Edizioni)
+   EDIZIONI PASSATE SECTION (Immersive Timeline)
 ----------------------------------------------------------------- */
-#timeline {
-    background-color: #111;
+#edizioni {
+    background-color: var(--color-bg-dark);
+    padding-bottom: 8rem;
 }
 
-.timeline-container {
+.edizione-block {
+    margin-bottom: 10rem;
+}
+
+.edizione-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.edizione-year {
+    font-size: 6rem;
+    color: rgba(255, 255, 255, 0.05);
+    line-height: 0.8;
     position: relative;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem 0;
+    display: inline-block;
 }
 
-.timeline-line {
+.edizione-year::after {
+    content: attr(data-year);
     position: absolute;
     left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background-color: rgba(255,255,255,0.2);
-    transform: translateX(-50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--color-gold);
 }
 
-.timeline-item {
+.edizione-desc {
+    font-size: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #ccc;
+    font-style: italic;
+    transform: translateY(-20px);
+}
+
+.edizione-gallery {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
     position: relative;
-    width: 50%;
-    padding: 2rem 3rem;
-    opacity: 0; /* GSAP */
+}
+
+.edizione-gallery.reverse {
+    flex-direction: row-reverse;
+}
+
+.card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    opacity: 0; /* For GSAP */
     transform: translateY(50px);
 }
 
-/* Alternate sides */
-.timeline-item:nth-child(even) {
-    left: 0;
-    text-align: right;
+.film-card {
+    flex: 2;
+    height: 400px;
 }
 
-.timeline-item:nth-child(odd) {
-    left: 50%;
-    text-align: left;
+.ospite-card {
+    flex: 1;
+    height: 300px;
+    transform: translateY(30px) !important; /* Offset visuale, sovrascritto da GSAP ma serve come base */
 }
 
-.timeline-dot {
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card-caption {
     position: absolute;
-    top: 50%;
-    width: 20px;
-    height: 20px;
-    background-color: var(--color-gold);
-    border-radius: 50%;
-    transform: translateY(-50%);
-    box-shadow: 0 0 10px var(--color-gold);
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-align: center;
 }
 
-.timeline-item:nth-child(even) .timeline-dot {
-    right: -10px;
-}
-
-.timeline-item:nth-child(odd) .timeline-dot {
-    left: -10px;
-}
-
-.timeline-content {
-    background: #1a1a1a;
-    padding: 1.5rem;
-    border-radius: 8px;
-    border-left: 3px solid var(--color-accent);
-}
-
-.timeline-content h3 {
-    margin-bottom: 0.5rem;
-    color: var(--color-text-main);
-}
 
 /* -----------------------------------------------------------------
    FOOTER (Titoli di coda)
@@ -346,6 +441,21 @@ a:hover {
 /* -----------------------------------------------------------------
    MEDIA QUERIES (Responsive)
 ----------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .dietro-container {
+        flex-direction: column;
+    }
+
+    .dietro-text .section-title {
+        text-align: center;
+    }
+
+    .dietro-image {
+        width: 100%;
+        height: 400px;
+    }
+}
+
 @media (max-width: 768px) {
     .section-title {
         font-size: 2rem;
@@ -360,29 +470,14 @@ a:hover {
         padding: 1.5rem;
     }
 
-    /* Adjust timeline for mobile (single column) */
-    .timeline-line {
-        left: 20px;
-        transform: none;
+    .edizione-gallery, .edizione-gallery.reverse {
+        flex-direction: column;
     }
 
-    .timeline-item {
+    .film-card, .ospite-card {
         width: 100%;
-        padding-left: 50px;
-        padding-right: 0;
-    }
-
-    .timeline-item:nth-child(even),
-    .timeline-item:nth-child(odd) {
-        left: 0;
-        text-align: left;
-    }
-
-    .timeline-dot,
-    .timeline-item:nth-child(even) .timeline-dot,
-    .timeline-item:nth-child(odd) .timeline-dot {
-        left: 10px;
-        right: auto;
+        height: 300px;
+        transform: none !important; /* Reset offset per mobile */
     }
 
     .footer-content {

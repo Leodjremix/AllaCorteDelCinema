@@ -13,7 +13,14 @@
 <body>
 
     <!-- HERO: Titoli di testa -->
-    <section id="hero" class="panel" style="background: url('https://globaluserfiles.com/media/291100_ecfd6054a0c79bf538633825c7596ca60558f0fe.jpeg/v1/w_1630,h_0/foto%20freaks%20out.jpeg') center/cover no-repeat fixed;">
+    <section id="hero" class="panel">
+        <!-- Video Background (Local Asset) -->
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="assets/videos/video-background.mp4" type="video/mp4">
+        </video>
+        <!-- Fallback image in CSS if video is missing or loading -->
+        <div class="hero-video-fallback" style="background-image: url('assets/images/hero-bg.jpg');"></div>
+
         <div class="hero-content">
             <h1 class="hero-title">Alla Corte del Cinema</h1>
             <p class="hero-subtitle">Un viaggio nella magia della settima arte</p>
@@ -42,15 +49,36 @@
                 </p>
                 <!-- Image for Chi Siamo -->
                 <div class="fade-text" style="margin-top: 2rem; text-align: center;">
-                    <img src="https://globaluserfiles.com/media/291100_288cbbc34e43e000fb6d3a4c1fc7381b57e61428.png/v1/w_984,h_0/02.png" alt="Logo Alla Corte del Cinema" style="max-width: 100%; height: auto; border-radius: 8px;">
+                    <img src="assets/images/logo.png" alt="Logo Alla Corte del Cinema" style="max-width: 100%; height: auto; border-radius: 8px;">
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW STORYTELLING SECTION: I ragazzi dietro le quinte -->
+    <section id="dietro-le-quinte" class="panel">
+        <div class="container dietro-container">
+            <div class="dietro-text">
+                <h2 class="section-title" style="text-align: left;">I ragazzi dietro le quinte</h2>
+                <p class="fade-text-left">
+                    Dietro ogni proiezione c'è l'energia e la dedizione del nostro giovane team.
+                    Un gruppo affiatato che trasforma ogni serata in un evento unico.
+                </p>
+                <p class="fade-text-left">
+                    Montiamo schermi, regoliamo proiettori, accogliamo il pubblico.
+                    Ma soprattutto, condividiamo la nostra passione, portando freschezza
+                    e innovazione in ogni piazza che tocchiamo.
+                </p>
+            </div>
+            <div class="dietro-image parallax-img-container">
+                <img src="assets/images/team-dietro-le-quinte.jpg" alt="Il team di Alla Corte del Cinema" class="parallax-img">
             </div>
         </div>
     </section>
 
     <!-- CORE NARRATIVE: Il Cinema nelle realtà più piccole -->
     <section id="core" class="panel">
-        <div class="core-bg" style="background: url('https://globaluserfiles.com/media/291100_d4b61018c5401a0cdfa9df92db5b9f5bc8bfeeae.jpeg/v1/w_998,h_0/474103004_582017894604105_841374166860427052_n.jpeg') center/cover no-repeat;"></div>
+        <div class="core-bg" style="background: url('assets/images/film-2022.jpg') center/cover no-repeat;"></div>
         <div class="container">
             <div class="core-content">
                 <h2 class="section-title">Il Cinema nelle piccole realtà</h2>
@@ -63,38 +91,65 @@
         </div>
     </section>
 
-    <!-- TIMELINE: Cosa è successo (Le edizioni) -->
-    <section id="timeline" class="panel">
+    <!-- TIMELINE IMMERSIVA: Edizioni Passate -->
+    <section id="edizioni" class="panel immersive-timeline">
         <div class="container">
-            <h2 class="section-title">Edizioni Precedenti</h2>
-            <div class="timeline-container">
-                <div class="timeline-line"></div>
+            <h2 class="section-title" style="margin-bottom: 4rem;">Edizioni Passate</h2>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Edizione 2021</h3>
-                        <p>L'inizio del nostro viaggio. Una prima edizione ricca di emozioni e scoperte.</p>
-                        <img src="https://globaluserfiles.com/media/291100_c3f30ab434beacf7f754028aefcbf32a1c343f33.jpeg/v1/w_998,h_0/474677796_582015311271030_8669509917924493450_n.jpeg" alt="Edizione 2021" style="width: 100%; height: auto; border-radius: 4px; margin-top: 10px;">
-                    </div>
+            <!-- Edizione 2021 -->
+            <div class="edizione-block" id="ed-2021">
+                <div class="edizione-header">
+                    <h3 class="edizione-year">2021</h3>
+                    <p class="edizione-desc">L'inizio del nostro viaggio. Una prima edizione ricca di emozioni e scoperte.</p>
                 </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Edizione 2022</h3>
-                        <p>Siamo cresciuti, portando nuove pellicole e coinvolgendo un pubblico sempre più vasto.</p>
+                <div class="edizione-gallery">
+                    <div class="card film-card">
+                        <img src="assets/images/film-2021.jpg" alt="Film Proiettato 2021">
+                        <div class="card-caption">I Film del 2021</div>
                     </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Edizione 2023</h3>
-                        <p>Il consolidamento. Ospiti speciali e proiezioni che hanno lasciato il segno.</p>
+                    <div class="card ospite-card">
+                        <img src="assets/images/ospite-2021.jpg" alt="Ospite 2021">
+                        <div class="card-caption">I Nostri Ospiti</div>
                     </div>
                 </div>
             </div>
+
+            <!-- Edizione 2022 -->
+            <div class="edizione-block" id="ed-2022">
+                <div class="edizione-header">
+                    <h3 class="edizione-year">2022</h3>
+                    <p class="edizione-desc">Siamo cresciuti, portando nuove pellicole e coinvolgendo un pubblico sempre più vasto.</p>
+                </div>
+                <div class="edizione-gallery reverse">
+                    <div class="card film-card">
+                        <img src="assets/images/film-2022.jpg" alt="Film Proiettato 2022">
+                        <div class="card-caption">I Film del 2022</div>
+                    </div>
+                    <div class="card ospite-card">
+                        <img src="assets/images/ospite-2022.jpg" alt="Ospite 2022">
+                        <div class="card-caption">I Nostri Ospiti</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edizione 2023 -->
+            <div class="edizione-block" id="ed-2023">
+                <div class="edizione-header">
+                    <h3 class="edizione-year">2023</h3>
+                    <p class="edizione-desc">Il consolidamento. Ospiti speciali e proiezioni che hanno lasciato il segno.</p>
+                </div>
+                <div class="edizione-gallery">
+                    <div class="card film-card">
+                        <img src="assets/images/film-2023.jpg" alt="Film Proiettato 2023">
+                        <div class="card-caption">I Film del 2023</div>
+                    </div>
+                    <div class="card ospite-card">
+                        <img src="assets/images/ospite-2023.jpg" alt="Ospite 2023">
+                        <div class="card-caption">I Nostri Ospiti</div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 

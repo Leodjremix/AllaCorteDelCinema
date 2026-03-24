@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 document.addEventListener("DOMContentLoaded", () => {
 
     /* -----------------------------------------------------------------
-       1. HERO ANIMATION (Intro "Titoli di testa")
+       1. HERO ANIMATION (Titoli di testa)
     ----------------------------------------------------------------- */
     const heroTl = gsap.timeline();
 
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
         opacity: 1,
         duration: 1.5,
         ease: "power2.out"
-    }, "-=1") // Inizia 1 secondo prima della fine dell'animazione precedente
+    }, "-=1")
     .to(".scroll-indicator", {
         opacity: 1,
         bottom: "5vh",
@@ -28,24 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: "back.out(1.7)"
     }, "-=0.5");
 
-    // Parallax effect on hero background on scroll
-    gsap.to("#hero", {
-        backgroundPosition: `50% ${innerHeight / 2}px`,
-        ease: "none",
-        scrollTrigger: {
-            trigger: "#hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true // Lega l'animazione direttamente allo scroll
-        }
-    });
-
     /* -----------------------------------------------------------------
-       2. ABOUT SECTION (Chi Siamo - Fade In on Scroll)
+       2. ABOUT SECTION (Chi Siamo)
     ----------------------------------------------------------------- */
     const fadeTexts = gsap.utils.toArray(".fade-text");
 
-    fadeTexts.forEach((text, i) => {
+    fadeTexts.forEach((text) => {
         gsap.to(text, {
             opacity: 1,
             y: 0,
@@ -53,20 +41,50 @@ document.addEventListener("DOMContentLoaded", () => {
             ease: "power2.out",
             scrollTrigger: {
                 trigger: text,
-                start: "top 80%", // Inizia quando la cima dell'elemento raggiunge l'80% dello schermo
-                toggleActions: "play none none reverse" // play all'andata, reverse al ritorno
+                start: "top 80%",
+                toggleActions: "play none none reverse"
             }
         });
     });
 
     /* -----------------------------------------------------------------
-       3. CORE SECTION ("Il Cinema..." - Scrollytelling Pinned)
+       3. DIETRO LE QUINTE SECTION (New)
     ----------------------------------------------------------------- */
-    // Pin della sezione "core"
+    const dietrosLeft = gsap.utils.toArray(".fade-text-left");
+
+    // Animate texts sliding in from left
+    dietrosLeft.forEach((text) => {
+        gsap.to(text, {
+            opacity: 1,
+            x: 0,
+            duration: 1.2,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: text,
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            }
+        });
+    });
+
+    // Parallax effect on the behind the scenes image
+    gsap.to(".parallax-img", {
+        yPercent: -20, // Move image up slightly as user scrolls down
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".parallax-img-container",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+        }
+    });
+
+    /* -----------------------------------------------------------------
+       4. CORE SECTION (Il Cinema...)
+    ----------------------------------------------------------------- */
     const coreSection = document.querySelector("#core");
     const coreTexts = gsap.utils.toArray(".core-text");
 
-    // Sfondo che zooma lentamente
     gsap.to(".core-bg", {
         scale: 1,
         opacity: 0.5,
@@ -79,22 +97,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Anima il contenitore del testo in base allo scroll
     gsap.to(".core-text-blocks", {
-        y: () => -(coreTexts.length * window.innerHeight) + window.innerHeight * 0.5, // Scorri in su
+        y: () => -(coreTexts.length * window.innerHeight) + window.innerHeight * 0.5,
         ease: "none",
         scrollTrigger: {
             trigger: coreSection,
             start: "top top",
-            end: () => "+=" + (coreTexts.length * window.innerHeight), // L'end è lungo in base al numero di testi
-            pin: true, // Blocca la sezione
-            scrub: 1, // Sincronizza con ritardo per effetto fluido
+            end: () => "+=" + (coreTexts.length * window.innerHeight),
+            pin: true,
+            scrub: 1,
             anticipatePin: 1
         }
     });
 
-    // Fade per ogni blocco di testo individualmente mentre passa
-    coreTexts.forEach((text, i) => {
+    coreTexts.forEach((text) => {
         gsap.fromTo(text,
             { opacity: 0.2, scale: 0.8 },
             {
@@ -104,73 +120,71 @@ document.addEventListener("DOMContentLoaded", () => {
                     trigger: text,
                     start: "top center+=20%",
                     end: "top center-=20%",
-                    scrub: true,
-                    //markers: true // Uncomment for debugging
+                    scrub: true
                 }
             }
         );
     });
 
     /* -----------------------------------------------------------------
-       4. TIMELINE SECTION (Le edizioni - Slide In)
+       5. EDIZIONI PASSATE SECTION (Immersive Timeline)
     ----------------------------------------------------------------- */
-    const timelineItems = gsap.utils.toArray(".timeline-item");
+    const edizioniBlocks = gsap.utils.toArray(".edizione-block");
 
-    timelineItems.forEach((item, i) => {
-        // Determina la direzione da cui entrare (sinistra o destra)
-        // Note: CSS already positions them using left/right. We animate X offset
-        const xOffset = i % 2 === 0 ? -100 : 100; // Even comes from left (since they are pinned to left in logic), odd from right
+    edizioniBlocks.forEach((block) => {
+        const year = block.querySelector(".edizione-year");
+        const cards = block.querySelectorAll(".card");
 
-        // CSS in styles.css:
-        // nth-child(1) is odd -> right side -> comes from right
-        // nth-child(2) is even -> left side -> comes from left
-
-        // In CSS we used:
-        // :nth-child(even) -> left:0
-        // :nth-child(odd) -> left:50%
-        // Let's rely on Y axis and simple opacity for consistency on mobile/desktop, or do X based on screen size.
-
-        let animationConfig;
-
-        if (window.innerWidth > 768) {
-            // Desktop: Slide from sides
-            animationConfig = {
-                opacity: 1,
-                y: 0,
-                x: 0,
-                duration: 1,
-                ease: "back.out(1.5)",
-                scrollTrigger: {
-                    trigger: item,
-                    start: "top 85%",
-                    toggleActions: "play none none reverse"
-                }
-            };
-
-            // Set initial state for desktop
-            gsap.set(item, { x: (i+1) % 2 === 0 ? -50 : 50, y: 50, opacity: 0 }); // 1, 3 (odd) go right, 2 (even) go left
-
-        } else {
-            // Mobile: Just slide up
-            animationConfig = {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: item,
-                    start: "top 90%",
-                    toggleActions: "play none none reverse"
-                }
-            };
-            gsap.set(item, { y: 50, opacity: 0 });
+        // Populate the data-year attribute for the CSS pseudo-element
+        if(year) {
+            year.setAttribute('data-year', year.textContent.trim());
         }
 
-        gsap.to(item, animationConfig);
+        // Create a timeline for each block
+        const blockTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: block,
+                start: "top 70%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        // Fade in the header
+        blockTl.fromTo(block.querySelector(".edizione-header"),
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1, ease: "power2.out" }
+        );
+
+        // Animate cards up and fade in
+        cards.forEach((card, i) => {
+            blockTl.to(card, {
+                opacity: 1,
+                y: 0, // Resets the initial Y offset
+                duration: 1.2,
+                ease: "back.out(1.2)"
+            }, "-=0.6"); // Overlap animations
+        });
+
+        // Add subtle parallax to the images inside the cards on scroll
+        cards.forEach((card) => {
+            const img = card.querySelector("img");
+            gsap.fromTo(img,
+                { scale: 1.1, yPercent: 10 },
+                {
+                    scale: 1, yPercent: -5,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                }
+            );
+        });
     });
 
     /* -----------------------------------------------------------------
-       5. FOOTER (Titoli di coda - Reveal da sotto)
+       6. FOOTER (Titoli di coda)
     ----------------------------------------------------------------- */
     gsap.from("#footer .container", {
         y: 100,
@@ -184,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Gestione del resize per aggiornare ScrollTrigger
+    // Resize handler
     window.addEventListener("resize", () => {
         ScrollTrigger.refresh();
     });
